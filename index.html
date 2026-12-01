@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz Master</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-shapes" aria-hidden="true">
+    <span class="shape shape-1"></span>
+    <span class="shape shape-2"></span>
+    <span class="shape shape-3"></span>
+  </div>
+
+  <main class="app-container">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+        </span>
+        <h1 class="app-title">Quiz Master</h1>
+      </div>
+      <div class="score-pill" id="live-score-pill" hidden>
+        <span class="score-label">Score:</span>
+        <span id="live-score">0</span>
+      </div>
+    </header>
+
+    <!-- Welcome Screen -->
+    <section class="card screen active" id="welcome-screen" aria-labelledby="welcome-heading">
+      <div class="welcome-badge">Interactive Knowledge Challenge</div>
+      <h2 id="welcome-heading" class="welcome-title">Test Your Skills Across Tech, Science &amp; More</h2>
+      <p class="welcome-subtitle">
+        Challenge yourself with 10 beginner-friendly multiple-choice questions covering
+        general knowledge, science, technology, and programming.
+      </p>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-value">10</span>
+          <span class="info-label">Questions</span>
+        </div>
+        <div class="info-item">
+          <span class="info-value">4</span>
+          <span class="info-label">Options Each</span>
+        </div>
+        <div class="info-item">
+          <span class="info-value">1 pt</span>
+          <span class="info-label">Per Correct</span>
+        </div>
+      </div>
+
+      <ul class="rules-list">
+        <li>Select one answer per question (A, B, C, or D).</li>
+        <li>Your answer is locked and validated immediately upon selection.</li>
+        <li>Track your progress and review your final score breakdown at the end.</li>
+      </ul>
+
+      <button type="button" class="btn btn-primary btn-lg" id="start-btn">
+        Start Quiz
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- Quiz Screen -->
+    <section class="card screen" id="quiz-screen" aria-labelledby="question-text" hidden>
+      <div class="quiz-meta">
+        <div class="meta-top">
+          <span class="question-counter" id="question-counter">Question 1 of 10</span>
+          <span class="category-badge" id="category-badge">General Knowledge</span>
+        </div>
+        <div class="progress-wrapper" aria-label="Quiz progress">
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <span class="progress-percent" id="progress-percent">0%</span>
+        </div>
+      </div>
+
+      <div class="question-block">
+        <h2 class="question-text" id="question-text">Question text will appear here.</h2>
+      </div>
+
+      <div class="options-list" id="options-list" role="radiogroup" aria-label="Answer options">
+        <!-- Options A, B, C, D are rendered dynamically by script.js -->
+      </div>
+
+      <div class="feedback-banner" id="feedback-banner" role="status" aria-live="polite" hidden></div>
+
+      <div class="quiz-footer">
+        <p class="selection-hint" id="selection-hint">Select an option to continue.</p>
+        <button type="button" class="btn btn-primary" id="next-btn" disabled>
+          <span id="next-btn-text">Next Question</span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="12 5 19 12 12 19" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Results Screen -->
+    <section class="card screen" id="result-screen" aria-labelledby="result-heading" hidden>
+      <div class="result-header">
+        <div class="score-ring-wrapper" aria-hidden="true">
+          <svg class="score-ring" viewBox="0 0 120 120">
+            <circle class="score-ring-bg" cx="60" cy="60" r="52" />
+            <circle class="score-ring-progress" id="score-ring-progress" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="score-ring-center">
+            <span class="percentage-value" id="percentage-score">0%</span>
+          </div>
+        </div>
+
+        <h2 id="result-heading" class="result-title">Quiz Complete!</h2>
+        <p class="performance-message" id="performance-message">Great effort!</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card stat-total">
+          <span class="stat-label">Final Score</span>
+          <span class="stat-value" id="final-score">0 / 10</span>
+        </div>
+        <div class="stat-card stat-correct">
+          <span class="stat-label">Correct</span>
+          <span class="stat-value" id="correct-count">0</span>
+        </div>
+        <div class="stat-card stat-incorrect">
+          <span class="stat-label">Incorrect</span>
+          <span class="stat-value" id="incorrect-count">0</span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary btn-lg" id="restart-btn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="1 4 1 10 7 10" />
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10" />
+          </svg>
+          Play Again
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
